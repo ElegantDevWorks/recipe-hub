@@ -29,7 +29,7 @@ const RecipeCard = ({ recipe }) => {
 
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <Clock3 size={18} />
-          <span>{recipe.cookingTime}</span>
+          <span>{recipe.cookingTime} mins</span>
         </div>
       </div>
     </div>
