@@ -336,7 +336,7 @@ const RecipeForm = () => {
             <button
               type="button"
               onClick={addIngredient}
-              className="flex items-center gap-1 font-medium text-orange-600 transition hover:text-orange-700"
+              className="cursor-pointer flex items-center gap-1 font-medium text-orange-600 transition hover:text-orange-700"
             >
               + Add
             </button>
@@ -365,7 +365,7 @@ const RecipeForm = () => {
                 <button
                   type="button"
                   onClick={() => removeIngredient(index)}
-                  className="px-2 text-gray-500 transition hover:text-black"
+                  className="cursor-pointer text-gray-500 transition hover:text-black"
                 >
                   ✕
                 </button>
@@ -391,7 +391,7 @@ const RecipeForm = () => {
             <button
               type="button"
               onClick={addDirection}
-              className="flex items-center gap-1 font-medium text-orange-600 transition hover:text-orange-700"
+              className="cursor-pointer flex items-center gap-1 font-medium text-orange-600 transition hover:text-orange-700"
             >
               <Plus size={14} />
               Add
@@ -421,7 +421,7 @@ const RecipeForm = () => {
                <button
                 type="button"
                 onClick={() => removeDirection(index)}
-                className="px-2 text-gray-500 transition hover:text-black"
+                className="cursor-pointer text-gray-500 transition hover:text-black"
               >
                 ✕
               </button>
