@@ -120,8 +120,15 @@ const RecipeDetails = () => {
                 size={18}
                 className="text-green-600"
               />
-
-              <span>{ingredient}</span>
+             <li className="flex items-center gap-2">
+              <span className="font-medium text-gray-900">
+                {ingredient.quantity}
+              </span>
+                -
+              <span className="text-gray-600">
+                {ingredient.name}
+              </span>
+            </li>
             </div>
           ))}
         </div>

@@ -14,10 +14,20 @@ const recipeSchema = new mongoose.Schema(
       trim: true,
     },
 
-    ingredients: {
-      type: [String],
-      required: true,
-    },
+    ingredients: [
+      {
+        name: {
+          type:String,
+          required: true,
+          trim:true
+        },
+        quantity: {
+          type:String,
+          required: true,
+          trim:true
+        },
+      }
+    ],
 
     directions: {
       type: [String],

@@ -23,7 +23,10 @@ const RecipeForm = () => {
     description: "",
     cuisine: "",
     cookingTime: "",
-    ingredients: [""],
+    ingredients: [{
+      name:"",
+      quantity:""
+    }],
     directions: [""],
     image: null,
   });
@@ -87,10 +90,10 @@ const RecipeForm = () => {
 
   // INGREDIENTS
 
-  const handleIngredientChange = (index, value) => {
+  const handleIngredientChange = (index, field, value) => {
     const updatedIngredients = [...formData.ingredients];
 
-    updatedIngredients[index] = value;
+    updatedIngredients[index][field] = value;
 
     setFormData((prev) => ({
       ...prev,
@@ -98,10 +101,14 @@ const RecipeForm = () => {
     }));
   };
 
+
   const addIngredient = () => {
     setFormData((prev) => ({
       ...prev,
-      ingredients: [...prev.ingredients, ""],
+      ingredients: [...prev.ingredients, {
+        name:"",
+        quantity:""
+      }],
     }));
   };
 
@@ -183,9 +190,9 @@ const RecipeForm = () => {
       return toast.error("Cooking time must be greater than 0");
     }
 
-    if (formData.ingredients.some((item) => !item.trim())) {
-      return toast.error("Please fill all ingredients");
-    }
+    // if (formData.ingredients.some((item) => !item.trim())) {
+    //   return toast.error("Please fill all ingredients");
+    // }
 
     if (formData.directions.some((step) => !step.trim())) {
       return toast.error("Please fill all directions");
@@ -352,13 +359,23 @@ const RecipeForm = () => {
                 className="flex gap-3"
               >
 
+
                 <input
                   type="text"
-                  value={ingredient}
+                  value={ingredient.name}
                   onChange={(e) =>
-                    handleIngredientChange(index, e.target.value)
+                    handleIngredientChange(index, "name", e.target.value)
                   }
-                  placeholder={`Ingredient ${index + 1}`}
+                  placeholder={"Name"}
+                  className="flex-1 rounded-lg border px-4 py-3"
+                />
+                <input
+                  type="text"
+                  value={ingredient.quantity}
+                  onChange={(e) =>
+                    handleIngredientChange(index, "quantity", e.target.value)
+                  }
+                  placeholder={"Quantity"}
                   className="flex-1 rounded-lg border px-4 py-3"
                 />
 
@@ -433,6 +450,10 @@ const RecipeForm = () => {
           </div>
 
         </div>
+
+
+
+        
 
         {/* Image */}
 
